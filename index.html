@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双休八小时 · 神仙公司名录</title>
+<style>
+/* ===== 基础重置与变量 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #f5f5f7; --card-bg: #ffffff; --text: #1d1d1f; --text-secondary: #6e6e73;
+  --accent: #0071e3; --accent-light: #e8f0fe; --border: #e0e0e0; --tag-bg: #f0f0f0;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06); --shadow-hover: 0 8px 30px rgba(0,0,0,0.10);
+  --radius: 16px; --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --green: #34c759; --green-bg: #e8f5e9; --green-text: #2e7d32;
+  --blue-bg: #e3f2fd; --blue-text: #1565c0;
+  --orange-bg: #fff3e0; --orange-text: #e65100;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 头部导航 ===== */
+.header {
+  background: rgba(255,255,255,0.72); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.logo-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--green), #30b350);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; color: white;
+}
+.header-actions { display: flex; gap: 10px; align-items: center; }
+.header-stats { display: flex; gap: 24px; font-size: 14px; color: var(--text-secondary); }
+.header-stats strong { color: var(--text); font-size: 18px; }
+
+.btn {
+  padding: 9px 18px; border-radius: 20px; font-size: 14px; font-weight: 600;
+  border: none; cursor: pointer; font-family: inherit; transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: #0062cc; }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-green { background: var(--green); color: white; }
+.btn-green:hover { background: #2db14a; }
+.btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 14px; }
+
+/* ===== 主区域 ===== */
+.main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+
+/* ===== 英雄区 ===== */
+.hero { text-align: center; padding: 36px 0 24px; }
+.hero h1 {
+  font-size: 40px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px;
+  background: linear-gradient(135deg, #1d1d1f 0%, var(--green) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p { font-size: 17px; color: var(--text-secondary); max-width: 580px; margin: 0 auto 16px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-light); color: var(--accent);
+  padding: 8px 18px; border-radius: 20px; font-size: 14px; font-weight: 600;
+}
+
+/* ===== 搜索栏 ===== */
+.search-bar { max-width: 540px; margin: 0 auto 20px; position: relative; }
+.search-bar input {
+  width: 100%; padding: 13px 20px 13px 46px;
+  border: 1px solid var(--border); border-radius: 26px; font-size: 15px;
+  background: var(--card-bg); outline: none; transition: var(--transition); font-family: inherit;
+}
+.search-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(0,113,227,0.1); }
+.search-bar .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 17px; color: var(--text-secondary); pointer-events: none; }
+.search-bar .clear-btn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  border: none; background: var(--tag-bg); border-radius: 50%; width: 28px; height: 28px;
+  cursor: pointer; font-size: 14px; color: var(--text-secondary); display: none; align-items: center; justify-content: center;
+}
+.search-bar .clear-btn.show { display: flex; }
+.search-bar .clear-btn:hover { background: #e0e0e0; }
+
+/* ===== 筛选区域 ===== */
+.filter-section { margin-bottom: 16px; }
+.filter-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; padding-left: 4px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 6px; }
+.filter-btn {
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--card-bg); cursor: pointer; font-size: 13px; font-weight: 500;
+  color: var(--text-secondary); transition: var(--transition); font-family: inherit; white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+.filter-btn .count { font-size: 11px; opacity: 0.7; margin-left: 3px; }
+
+/* ===== 结果统计与操作栏 ===== */
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.result-info { font-size: 14px; color: var(--text-secondary); }
+.result-info strong { color: var(--text); }
+.sort-select {
+  padding: 7px 14px; border: 1px solid var(--border); border-radius: 18px;
+  font-size: 13px; background: var(--card-bg); color: var(--text); font-family: inherit; cursor: pointer; outline: none;
+}
+
+/* ===== 公司卡片网格 ===== */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+.card {
+  background: var(--card-bg); border-radius: var(--radius); padding: 22px;
+  box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;
+  border: 1px solid transparent; position: relative; overflow: hidden;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--border); }
+.card.user-submitted { border-left: 3px solid var(--green); }
+.card.user-submitted::after {
+  content: '用户投稿'; position: absolute; top: 14px; right: 14px;
+  background: var(--green-bg); color: var(--green-text);
+  padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 600;
+}
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.card-logo {
+  width: 44px; height: 44px; border-radius: 11px; display: flex;
+  align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.card-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.badge { display: inline-flex; align-items: center; gap: 2px; padding: 3px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.badge-weekend { background: var(--green-bg); color: var(--green-text); }
+.badge-hours { background: var(--blue-bg); color: var(--blue-text); }
+.badge-type { background: var(--orange-bg); color: var(--orange-text); }
+.badge-region { background: #f3e5f5; color: #7b1fa2; }
+
+.card-company-name { font-size: 19px; font-weight: 700; margin-bottom: 3px; padding-right: 60px; }
+.card-company-desc {
+  font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5;
+}
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.tag { padding: 2px 9px; background: var(--tag-bg); border-radius: 8px; font-size: 11px; color: var(--text-secondary); }
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-secondary);
+}
+.card-footer .meta { display: flex; align-items: center; gap: 12px; }
+.card-footer .cta { color: var(--accent); font-weight: 600; font-size: 12px; display: flex; align-items: center; gap: 3px; }
+.comment-count { background: var(--tag-bg); padding: 1px 8px; border-radius: 8px; font-size: 11px; }
+
+/* ===== 空状态 ===== */
+.empty-state { text-align: center; padding: 80px 20px; grid-column: 1 / -1; }
+.empty-state .empty-icon { font-size: 56px; margin-bottom: 16px; }
+.empty-state h3 { font-size: 20px; margin-bottom: 8px; }
+.empty-state p { color: var(--text-secondary); font-size: 14px; }
+
+/* ===== 模态框通用 ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 200; align-items: center; justify-content: center;
+  padding: 24px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--card-bg); border-radius: 20px; max-width: 600px; width: 100%;
+  max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: modalIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-header { padding: 24px 24px 0; display: flex; align-items: flex-start; justify-content: space-between; }
+.modal-close {
+  width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--tag-bg);
+  cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); flex-shrink: 0;
+}
+.modal-close:hover { background: #e0e0e0; }
+.modal-body { padding: 16px 24px 24px; }
+
+/* ===== 详情弹窗 ===== */
+.modal-company-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.modal-logo {
+  width: 52px; height: 52px; border-radius: 13px; display: flex;
+  align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.modal-company-name { font-size: 22px; font-weight: 700; }
+.modal-badges { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+.detail-section { margin-bottom: 18px; }
+.detail-section h4 {
+  font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px;
+}
+.detail-section p, .detail-section li { font-size: 14px; line-height: 1.7; }
+.detail-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.highlight-item { background: var(--bg); border-radius: 10px; padding: 12px; }
+.highlight-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 2px; }
+.highlight-value { font-size: 15px; font-weight: 700; }
+
+/* ===== 评论区 ===== */
+.comment-section { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px; }
+.comment-section h4 { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.comment-list { margin-bottom: 16px; }
+.comment-item {
+  background: var(--bg); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+}
+.comment-item .comment-header { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px; color: var(--text-secondary); }
+.comment-item .comment-author { font-weight: 600; color: var(--text); }
+.comment-item .comment-text { font-size: 14px; line-height: 1.5; }
+.comment-item .comment-actions { margin-top: 4px; }
+.comment-item .comment-actions button {
+  background: none; border: none; color: var(--text-secondary); font-size: 11px;
+  cursor: pointer; padding: 2px 6px; border-radius: 4px; font-family: inherit;
+}
+.comment-item .comment-actions button:hover { background: var(--tag-bg); color: #e53935; }
+.comment-form { display: flex; flex-direction: column; gap: 8px; }
+.comment-form input, .comment-form textarea {
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-family: inherit; outline: none; transition: var(--transition); resize: vertical;
+}
+.comment-form input:focus, .comment-form textarea:focus { border-color: var(--accent); }
+.comment-form textarea { min-height: 60px; }
+.comment-form-row { display: flex; gap: 8px; }
+.comment-form-row input { flex: 1; }
+.comment-form-footer { display: flex; justify-content: space-between; align-items: center; }
+.comment-hint { font-size: 12px; color: var(--text-secondary); }
+.empty-comments { text-align: center; padding: 24px; color: var(--text-secondary); font-size: 14px; }
+
+/* ===== 发帖/反馈表单 ===== */
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-family: inherit; outline: none; transition: var(--transition); resize: vertical;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { min-height: 80px; }
+.form-group select { background: var(--card-bg); cursor: pointer; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-hint { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+
+/* ===== Toast消息 ===== */
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: #1d1d1f; color: white; padding: 12px 24px; border-radius: 24px;
+  font-size: 14px; font-weight: 600; z-index: 300;
+  animation: toastIn 0.3s ease, toastOut 0.3s 1.7s ease forwards;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+@keyframes toastIn  { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; } }
+
+.toast.error { background: #e53935; }
+.toast.success { background: var(--green); }
+
+/* ===== 页脚 ===== */
+.footer { text-align: center; padding: 20px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); line-height: 1.8; }
+.footer a { color: var(--accent); text-decoration: none; }
+
+/* ===== 动画 ===== */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 28px; }
+  .hero p { font-size: 14px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .header-stats { display: none; }
+  .detail-highlights { grid-template-columns: 1fr; }
+  .filter-row { gap: 5px; }
+  .filter-btn { padding: 6px 12px; font-size: 12px; }
+  .form-row { grid-template-columns: 1fr; }
+  .card-company-name { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">☀️</div>
+      <span>神仙公司</span>
+    </div>
+    <div class="header-actions">
+      <div class="header-stats">
+        <span>收录 <strong id="totalCount">0</strong> 家</span>
+        <span><strong id="catCount">0</strong> 个行业</span>
+        <span><strong id="cityCount">0</strong> 个城市</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 主区域 -->
+<main class="main">
+  <!-- 英雄区 -->
+  <section class="hero">
+    <h1>双休 · 八小时 · 不加班</h1>
+    <p>收录国内真正执行双休和八小时工作制的优秀公司，按行业与地区分类，助你找到工作与生活的平衡。</p>
+    <div class="hero-badge">
+      💡 数据来源：员工真实反馈 + 用户投稿 · 持续更新中
+      · <span style="cursor:pointer;text-decoration:underline;" onclick="openFeedback()">我要反馈</span>
+    </div>
+  </section>
+
+  <!-- 搜索 -->
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="搜索公司名、城市、行业、关键词…">
+    <button class="clear-btn" id="clearBtn">✕</button>
+  </div>
+
+  <!-- 行业筛选 -->
+  <div class="filter-section">
+    <div class="filter-row" id="categoryFilters"></div>
+  </div>
+
+  <!-- 地区筛选 -->
+  <div class="filter-section">
+    <div class="filter-label" style="text-align:center;">📍 按地区筛选</div>
+    <div class="filter-row" id="regionFilters"></div>
+  </div>
+
+  <!-- 工具栏 -->
+  <div class="toolbar">
+    <div class="result-info">
+      共 <strong id="resultCount">0</strong> 家公司
+      <span id="userPostHint" style="display:none;margin-left:6px;color:var(--green-text);">（含 <strong id="userPostCount">0</strong> 条用户投稿）</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select class="sort-select" id="sortSelect">
+        <option value="default">默认排序</option>
+        <option value="comments">评论最多</option>
+        <option value="newest">最新收录</option>
+      </select>
+      <button class="btn btn-green btn-sm" onclick="openSubmitCompany()">✚ 投稿公司</button>
+    </div>
+  </div>
+
+  <!-- 公司卡片 -->
+  <div class="card-grid" id="cardGrid"></div>
+
+  <!-- 空状态 -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="empty-icon">🔍</div>
+    <h3>没有找到匹配的公司</h3>
+    <p>试试换个关键词或放宽筛选条件<br>如果你知道符合条件的公司，欢迎<button onclick="openSubmitCompany()" style="background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline;font-family:inherit;font-size:inherit;">点此投稿</button></p>
+  </div>
+</main>
+
+<!-- 公司详情弹窗 -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal" id="detailModalInner"></div>
+</div>
+
+<!-- 投稿公司弹窗 -->
+<div class="modal-overlay" id="submitModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="font-size:20px;">✚ 投稿新公司</h3>
+      <button class="modal-close" onclick="closeModal('submitModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">
+        把你了解的执行双休八小时工作制的公司分享出来，帮助更多人。提交后会保存在本地，并显示在公司列表中。
+      </p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>公司名称 *</label>
+          <input type="text" id="subName" placeholder="例如：某某科技">
+        </div>
+        <div class="form-group">
+          <label>所在城市 *</label>
+          <input type="text" id="subCities" placeholder="例如：上海、北京（逗号分隔）">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>行业分类 *</label>
+          <select id="subCategory">
+            <option value="">请选择</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>企业类型</label>
+          <select id="subType">
+            <option value="互联网">互联网</option><option value="外企">外企</option>
+            <option value="科技硬件">科技硬件</option><option value="新能源">新能源</option>
+            <option value="游戏">游戏</option><option value="金融/保险">金融/保险</option>
+            <option value="工业/制造">工业/制造</option><option value="零售">零售</option>
+            <option value="国企">国企</option><option value="其他">其他</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>双休情况</label>
+          <select id="subWeekend"><option value="双休">双休</option><option value="大小周">大小周</option></select>
+        </div>
+        <div class="form-group">
+          <label>工时制度</label>
+          <input type="text" id="subHours" placeholder="例如：早9晚6、弹性不打卡">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>公司描述 *</label>
+        <textarea id="subDesc" placeholder="简单介绍一下这家公司的工作制度、福利、氛围等…"></textarea>
+        <div class="form-hint">至少10个字</div>
+      </div>
+      <div class="form-group">
+        <label>亮点标签（逗号分隔）</label>
+        <input type="text" id="subTags" placeholder="例如：不打卡、15天年假、免费食堂">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-outline" onclick="closeModal('submitModal')">取消</button>
+        <button class="btn btn-primary" onclick="submitCompany()">提交投稿</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 反馈弹窗 -->
+<div class="modal-overlay" id="feedbackModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="font-size:20px;">💬 反馈与建议</h3>
+      <button class="modal-close" onclick="closeModal('feedbackModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">
+        发现信息有误？有更好的公司推荐？对网站功能有建议？都可以在这里告诉我们。
+      </p>
+      <div class="form-group">
+        <label>反馈类型</label>
+        <select id="fbType">
+          <option value="纠错">信息纠错</option>
+          <option value="推荐">推荐新公司</option>
+          <option value="建议">功能建议</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>公司名称（如涉及）</label>
+        <input type="text" id="fbCompany" placeholder="可选，如果不是针对某家公司可以不填">
+      </div>
+      <div class="form-group">
+        <label>详细说明 *</label>
+        <textarea id="fbContent" placeholder="请尽量详细描述，我们会认真对待每一条反馈…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>联系方式（选填，方便我们回复）</label>
+        <input type="text" id="fbContact" placeholder="邮箱或微信，不填也可以">
+      </div>
+      <p style="font-size:11px;color:var(--text-secondary);margin-bottom:12px;">
+        📌 反馈内容会保存在你的浏览器中，你可以导出分享给站长。
+      </p>
+      <div class="form-actions">
+        <button class="btn btn-outline" onclick="closeModal('feedbackModal')">取消</button>
+        <button class="btn btn-primary" onclick="submitFeedback()">提交反馈</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <p>
+    <button onclick="openSubmitCompany()" style="background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline;font-family:inherit;font-size:inherit;">投稿公司</button>
+    &nbsp;·&nbsp;
+    <button onclick="openFeedback()" style="background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline;font-family:inherit;font-size:inherit;">反馈建议</button>
+    &nbsp;·&nbsp;
+    <button onclick="exportData()" style="background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline;font-family:inherit;font-size:inherit;">导出数据</button>
+  </p>
+  <p style="margin-top:4px;">本站信息来源于公开网络与用户投稿，仅供参考。同一公司不同部门情况可能有差异，求职时建议面试确认。</p>
+  <p>Made with ❤️ for work-life balance · 2025</p>
+</footer>
+
+<script>
+// ============================================================
+// 公司数据（内置 + 用户投稿）
+// ============================================================
+const BUILTIN_COMPANIES = [
+  // ─── 互联网 / 软件 ───
+  { id:"msft",    name:"微软 Microsoft",    logo:"M", color:"#0078d4", category:"互联网/软件", type:"外企", region:"华东", cities:["北京","上海","苏州"], weekend:"双休", hours:"弹性不打卡", desc:"全球科技巨头。弹性工作制，不打卡，注重效率而非时长。15天年假+15天病假，6周全薪陪产假。", tags:["弹性打卡","远程办公","15天年假","补充医保"], highlights:{年假:"15天+15天病假",工时:"弹性，不打卡",薪资:"13薪+股票",特色:"6周全薪陪产假"} },
+  { id:"sap",     name:"SAP 思爱普",        logo:"S", color:"#008fd3", category:"互联网/软件", type:"外企", region:"华东", cities:["上海","北京","大连","杭州"], weekend:"双休", hours:"965", desc:"德国企业管理软件巨头。965工作制，双休，15天以上年假，加班按双倍/三倍薪资计算。杭州、大连均有办公室。", tags:["965","15天年假","加班薪资","德企","杭州"], highlights:{年假:"15-20天+15天病假",工时:"965，双休",薪资:"加班双倍/三倍",特色:"德企文化，流程规范"} },
+  { id:"ibm",     name:"IBM",               logo:"I", color:"#052fad", category:"互联网/软件", type:"外企", region:"华北", cities:["北京","上海","深圳"], weekend:"双休", hours:"弹性", desc:"百年科技企业。双休，节奏平缓，注重效率不重时长。适合追求长期稳定发展的职场人。", tags:["节奏平缓","稳定","技术沉淀","美企"], highlights:{年假:"12天起",工时:"弹性，双休",薪资:"13薪",特色:"百年企业，体系成熟"} },
+  { id:"sohu",    name:"搜狐",               logo:"搜", color:"#ffd100", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京"], weekend:"双休", hours:"弹性", desc:"老牌互联网公司，中关村'三大养老公司'之一。入职即15天年假，工作节奏舒适，适合长期发展。", tags:["15天年假","养老厂","稳定","弹性"], highlights:{年假:"入职15天",工时:"弹性，双休",薪资:"14薪",特色:"中关村养老公司"} },
+  { id:"letv",    name:"乐视",               logo:"乐", color:"#e60012", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京"], weekend:"双休", hours:"四天半工作制", desc:"2023年起推行每周四天半工作制，是国内互联网行业工时最短的公司之一，打破传统用工模式。", tags:["四天半工作制","反内卷","弹性","北京"], highlights:{年假:"法定+",工时:"四天半/周",薪资:"行业中等",特色:"国内最短工时之一"} },
+  { id:"fanruan", name:"帆软",               logo:"帆", color:"#2962ff", category:"互联网/软件", type:"互联网", region:"华东", cities:["无锡","南京"], weekend:"双休", hours:"955", desc:"国内BI/报表领域头部企业，955工作制，福利好，无强制加班文化。无锡地区知名神仙公司。", tags:["955","13薪","福利好","无锡"], highlights:{年假:"法定+",工时:"955，双休",薪资:"13薪+绩效",特色:"无锡神仙公司"} },
+  { id:"kingsoft",name:"金山软件",           logo:"金", color:"#e83632", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京","珠海","武汉"], weekend:"双休", hours:"早9晚6", desc:"办公软件龙头，WPS母公司。技术岗早9晚6，节奏轻松，珠海总部环境优美，适合长期发展。", tags:["早9晚6","稳定","WPS","珠海"], highlights:{年假:"法定+",工时:"早9晚6，双休",薪资:"14薪",特色:"办公软件龙头"} },
+  { id:"vipshop", name:"唯品会",             logo:"唯", color:"#ea1e63", category:"互联网/软件", type:"互联网", region:"华东", cities:["上海","广州"], weekend:"双休", hours:"弹性", desc:"电商平台，上海和广州总部岗位普遍双休，加班较少，工作生活平衡良好。", tags:["双休","加班少","电商","弹性"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"14薪",特色:"加班较少"} },
+  { id:"xmind",   name:"Xmind",             logo:"X", color:"#333333", category:"互联网/软件", type:"互联网", region:"华南", cities:["深圳"], weekend:"双休", hours:"955", desc:"思维导图软件公司，创始人公开反对996，955零加班，真正的反内卷企业代表。", tags:["955","反内卷","零加班","深圳"], highlights:{年假:"法定+",工时:"955，零加班",薪资:"行业中等",特色:"创始人公开反996"} },
+  { id:"tencent", name:"腾讯（部分部门）",    logo:"腾", color:"#0052d9", category:"互联网/软件", type:"互联网", region:"华南", cities:["深圳","北京","上海","成都"], weekend:"双休", hours:"弹性打卡", desc:"中国互联网巨头。职能岗与非核心业务线早10晚7弹性打卡，到点可走。核心业务线加班情况因团队而异。", tags:["弹性","大厂","职能岗","多城市"], highlights:{年假:"7-15天",工时:"弹性，因部门",薪资:"16薪+股票",特色:"中国互联网巨头"} },
+  { id:"bytedance",name:"字节跳动（非核心）", logo:"字", color:"#3c3c3c", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京","上海","深圳","成都"], weekend:"双休", hours:"弹性", desc:"已取消大小周，全公司双休。职能/中台/技术支持岗节奏较好，核心业务线仍偏快。", tags:["已取消大小周","弹性","大厂","多城市"], highlights:{年假:"7-15天",工时:"弹性，双休",薪资:"15薪+期权",特色:"取消大小周"} },
+  { id:"cisco",   name:"思科 Cisco",         logo:"C", color:"#1ba0e2", category:"互联网/软件", type:"外企", region:"华东", cities:["杭州","上海","苏州"], weekend:"双休", hours:"955", desc:"全球网络设备领导者。955工作制，年假12天起，全员持股，女性友好，杭州苏州有研发中心。", tags:["955","12天年假","全员持股","女性友好"], highlights:{年假:"12天起",工时:"955，双休",薪资:"13薪+全员持股",特色:"女性友好"} },
+  { id:"microstrategy",name:"微策略 MicroStrategy",logo:"M",color:"#d9232e",category:"互联网/软件",type:"外企",region:"华东",cities:["杭州"],weekend:"双休",hours:"955",desc:"美国商业智能软件公司。杭州研发中心955，六险一金，10天带薪年假，工作氛围好。",tags:["955","六险一金","10天年假","杭州"],highlights:{年假:"10天",工时:"955，双休",薪资:"六险一金",特色:"杭州研发中心"} },
+  { id:"ringcentral",name:"铃盛 RingCentral",logo:"R",color:"#066dae",category:"互联网/软件",type:"外企",region:"华东",cities:["杭州"],weekend:"双休",hours:"不打卡",desc:"美国云通信企业。不打卡，年假10+天，每季度额外假期，杭州研发岗位多。",tags:["不打卡","10天年假","每季度假期","杭州"],highlights:{年假:"10天+每季度假期",工时:"不打卡，双休",薪资:"有竞争力",特色:"杭州外企"} },
+  { id:"zoom",    name:"Zoom",              logo:"Z", color:"#2d8cff", category:"互联网/软件", type:"外企", region:"华东", cities:["杭州","苏州","合肥"], weekend:"双休", hours:"955", desc:"全球视频会议领导者。955工作制，薪资有竞争力，多城市有岗，疫情期间知名WLB公司。", tags:["955","视频会议","杭州","苏州"], highlights:{年假:"10天起",工时:"955，双休",薪资:"有竞争力",特色:"视频会议龙头"} },
+  { id:"shopee",  name:"虾皮 Shopee",        logo:"S", color:"#ee4d2d", category:"互联网/软件", type:"外企", region:"华南", cities:["深圳","上海","北京"], weekend:"双休", hours:"弹性", desc:"东南亚电商平台。深圳研发中心弹性工作，双休，后端平均45k，福利好，零食饮料管够。", tags:["弹性","高薪","双休","深圳"], highlights:{年假:"12天起",工时:"弹性，双休",薪资:"后端45k+",特色:"东南亚电商巨头"} },
+  { id:"paypal",  name:"PayPal",            logo:"P", color:"#003087", category:"互联网/软件", type:"外企", region:"华东", cities:["上海","北京"], weekend:"双休", hours:"弹性", desc:"全球移动支付巨头。薪资与一线大厂相当，两台MacBook Pro+34寸显示器，配置顶级。", tags:["弹性","高薪","上海","配置顶级"], highlights:{年假:"12天起",工时:"弹性，双休",薪资:"一线标准",特色:"顶配办公设备"} },
+  { id:"douban",  name:"豆瓣",               logo:"豆", color:"#00b51d", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京"], weekend:"双休", hours:"弹性", desc:"文艺社区网站。北京总部弹性工作，双休，互联网圈知名的慢节奏公司，追求品质不重速度。", tags:["弹性","慢节奏","文艺","北京"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"行业中等",特色:"文艺慢节奏"} },
+  { id:"zhihu",   name:"知乎",               logo:"知", color:"#0066ff", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京"], weekend:"双休", hours:"弹性", desc:"中文问答社区。北京总部大部分部门双休，弹性工作制，内容氛围浓厚。", tags:["弹性","双休","内容社区","北京"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"14薪",特色:"内容社区"} },
+  { id:"36kr",    name:"36氪-鲸准",          logo:"氪", color:"#1a1a1a", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京"], weekend:"双休", hours:"早10晚7", desc:"科技媒体与数据平台。早10点上班晚7点下班，准时走，氛围宽松，不加班。", tags:["早10晚7","不加班","媒体","北京"], highlights:{年假:"法定+",工时:"10:00-19:00",薪资:"行业中等",特色:"准时下班不加班"} },
+  { id:"boss",    name:"BOSS直聘",           logo:"B", color:"#00c1a2", category:"互联网/软件", type:"互联网", region:"华北", cities:["北京"], weekend:"双休", hours:"弹性", desc:"招聘平台。已宣布取消大小周，全公司恢复双休，弹性工作制，招聘行业头部。", tags:["取消大小周","弹性","双休","招聘平台"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"14薪",特色:"取消大小周"} },
+
+  // ─── 硬件 / 半导体 ───
+  { id:"nvidia",  name:"英伟达 NVIDIA",      logo:"N", color:"#76b900", category:"硬件/半导体", type:"外企", region:"华东", cities:["上海","北京","深圳"], weekend:"双休", hours:"955", desc:"AI芯片全球霸主。955双休，15天年假+8天freeday，22周全薪产假，福利顶级。", tags:["955","15天年假","顶级福利","22周产假"], highlights:{年假:"15天+8天freeday",工时:"955，双休",薪资:"13薪+RSU",特色:"22周全薪产假"} },
+  { id:"intel",   name:"英特尔 Intel",       logo:"I", color:"#0071c5", category:"硬件/半导体", type:"外企", region:"华北", cities:["上海","北京","大连","成都"], weekend:"双休", hours:"早9晚5", desc:"芯片巨头。早9晚5弹性工作，15天年假+120小时全薪病假，班车/食堂/健身房一应俱全。", tags:["早9晚5","15天年假","120h病假","健身房"], highlights:{年假:"15天",工时:"早9晚5，弹性",薪资:"13薪+奖金",特色:"120小时全薪病假"} },
+  { id:"qualcomm",name:"高通 Qualcomm",      logo:"Q", color:"#3253dc", category:"硬件/半导体", type:"外企", region:"华东", cities:["上海","北京","深圳","成都"], weekend:"双休", hours:"弹性可远程", desc:"移动芯片领导者。弹性工作制，可远程办公，15天年假+30天病假，女性友好。", tags:["弹性","远程办公","15天年假","女性友好"], highlights:{年假:"15天",工时:"弹性，可远程",薪资:"13薪+RSU",特色:"30天病假，女性友好"} },
+  { id:"amd",     name:"AMD",               logo:"A", color:"#ed1c24", category:"硬件/半导体", type:"外企", region:"华东", cities:["上海","北京"], weekend:"双休", hours:"灵活不打卡", desc:"CPU/GPU双雄之一。灵活工作不打卡，双休，13薪，可居家办公，氛围轻松。", tags:["不打卡","可居家","13薪","弹性"], highlights:{年假:"12天起",工时:"灵活不打卡",薪资:"13薪+股票",特色:"可居家办公"} },
+  { id:"arm",     name:"ARM",               logo:"A", color:"#0091bd", category:"硬件/半导体", type:"外企", region:"华东", cities:["上海","深圳"], weekend:"双休", hours:"弹性不打卡", desc:"芯片IP全球领导者。弹性不打卡双休，工作氛围轻松，设备配置齐全。", tags:["不打卡","弹性","配置齐全","英企"], highlights:{年假:"15天",工时:"弹性不打卡",薪资:"13薪+RSU",特色:"氛围轻松，配置齐全"} },
+  { id:"dji",     name:"大疆 DJI",           logo:"大", color:"#2d2d2d", category:"硬件/半导体", type:"科技硬件", region:"华南", cities:["深圳","北京","上海"], weekend:"双休", hours:"弹性+9点强制下班", desc:"无人机全球第一。2025年起推行'不加班'运动，弹性打卡，强制晚9点下班，双休。", tags:["弹性","强制下班","2025新政","无人机"], highlights:{年假:"法定+",工时:"弹性，9点强制下班",薪资:"16薪+年终",特色:"2025年起反加班"} },
+  { id:"oppo",    name:"OPPO（深圳）",        logo:"O", color:"#1ba784", category:"硬件/半导体", type:"科技硬件", region:"华南", cities:["深圳"], weekend:"双休", hours:"午休2小时", desc:"手机大厂，深圳部门午休2小时，双休，氛围偏传统制造业，偶尔加班。", tags:["双休","午休2h","手机","深圳"], highlights:{年假:"法定+",工时:"双休，午休2h",薪资:"14薪+年终",特色:"午餐休息充足"} },
+  { id:"vivo",    name:"vivo",              logo:"V", color:"#415fff", category:"硬件/半导体", type:"科技硬件", region:"华南", cities:["深圳","东莞"], weekend:"双休", hours:"弹性", desc:"手机品牌。已宣布取消大小周恢复双休，弹性工作制，东莞总部园区设施齐全。", tags:["取消大小周","弹性","双休","东莞"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"14薪+年终",特色:"取消大小周"} },
+  { id:"shokz",   name:"韶音科技",           logo:"韶", color:"#ff6600", category:"硬件/半导体", type:"科技硬件", region:"华南", cities:["深圳"], weekend:"双休", hours:"弹性", desc:"骨传导耳机全球冠军品牌。追求WLB，薪酬待遇高，研发环境好。", tags:["WLB","弹性","高薪","耳机"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"高薪+年终",特色:"骨传导耳机全球第一"} },
+  { id:"skyworth",name:"创维",               logo:"创", color:"#c8102e", category:"硬件/半导体", type:"科技硬件", region:"华南", cities:["深圳"], weekend:"双休", hours:"标准", desc:"家电与智能终端企业。双休，园区配备足球场、篮球场、幼儿园等设施。", tags:["双休","园区设施","足球场","幼儿园"], highlights:{年假:"法定+",工时:"标准，双休",薪资:"13薪",特色:"园区足球场+幼儿园"} },
+  { id:"arcsoft", name:"虹软科技 ArcSoft",    logo:"虹", color:"#0078d7", category:"硬件/半导体", type:"科技硬件", region:"华东", cities:["杭州","上海"], weekend:"双休", hours:"弹性", desc:"图像算法科技公司，科创板上市。杭州总部弹性工作双休，节日福利多。", tags:["弹性","双休","算法","杭州"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"有竞争力",特色:"科创板上市"} },
+
+  // ─── 通信 / 电信 ───
+  { id:"nokia",   name:"诺基亚 Nokia",       logo:"N", color:"#124191", category:"通信/电信", type:"外企", region:"华东", cities:["杭州","南京","上海","苏州"], weekend:"双休", hours:"955弹性不打卡", desc:"芬兰通信巨头。955弹性不打卡，入职即15天年假，多城市有研发岗位。", tags:["955弹性","15天年假","不打卡","多城市"], highlights:{年假:"入职15天",工时:"955弹性不打卡",薪资:"13薪+",特色:"芬兰老牌外企"} },
+  { id:"chinatel",name:"中国电信（湖南）",     logo:"电", color:"#005ea0", category:"通信/电信", type:"国企", region:"华中", cities:["长沙"], weekend:"双休", hours:"8:30-17:30", desc:"三大运营商之一。湖南电信夏季8:30-12:00/14:30-18:00，冬季17:30下班，双休稳定。", tags:["国企","双休","稳定","长沙"], highlights:{年假:"法定+国企福利",工时:"8:30-17:30",薪资:"国企标准+福利",特色:"运营商稳定性"} },
+
+  // ─── 汽车 / 出行 ───
+  { id:"bosch",   name:"博世 Bosch",         logo:"B", color:"#ea1982", category:"汽车/出行", type:"外企", region:"华东", cities:["上海","苏州","无锡"], weekend:"双休", hours:"朝9晚6", desc:"全球最大汽车零部件供应商。朝9晚6双休，15天年假+10天病假，13薪+企业年金。", tags:["15天年假","10天病假","企业年金","德企"], highlights:{年假:"15天+10天病假",工时:"朝9晚6，双休",薪资:"13薪+企业年金",特色:"德国顶级工业企业"} },
+  { id:"volvo",   name:"沃尔沃 Volvo",        logo:"V", color:"#003057", category:"汽车/出行", type:"外企", region:"华东", cities:["上海","成都","大庆"], weekend:"双休", hours:"可居家", desc:"瑞典汽车品牌。WLB标杆企业，可居家办公，24周带薪育儿假，六险两金。", tags:["WLB","24周育儿假","六险两金","瑞典"], highlights:{年假:"15天起",工时:"双休，可居家",薪资:"13薪+年终",特色:"24周带薪育儿假"} },
+  { id:"toyota",  name:"丰田",               logo:"丰", color:"#eb0a1e", category:"汽车/出行", type:"外企", region:"华南", cities:["广州","天津","上海"], weekend:"双休", hours:"标准", desc:"日本汽车巨头。双休加班少，节奏稳定，日企文化注重秩序与流程规范。", tags:["双休","加班少","稳定","日企"], highlights:{年假:"10天起",工时:"标准，双休",薪资:"13薪+年终",特色:"日系稳定文化"} },
+  { id:"xpeng",   name:"小鹏汽车",           logo:"小", color:"#00a0e9", category:"汽车/出行", type:"新能源", region:"华南", cities:["广州","北京","上海"], weekend:"双休", hours:"弹性", desc:"新能源车企。CEO发内部信要求减少会议，弹性工作制双休，注重效率提升。", tags:["弹性","减少会议","新能源","双休"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"14薪+期权",特色:"CEO倡导减少会议"} },
+  { id:"ctrip",   name:"携程",               logo:"携", color:"#2577e3", category:"汽车/出行", type:"互联网", region:"华东", cities:["上海","北京"], weekend:"双休", hours:"混合办公3+2", desc:"在线旅游平台。推行'3+2'灵活办公（3天公司+2天居家），正探讨4天工作制。", tags:["混合办公","3+2","4天工作制探索","弹性"], highlights:{年假:"法定+",工时:"3+2混合办公",薪资:"14薪",特色:"探索4天工作制"} },
+  { id:"scania",  name:"斯堪尼亚 Scania",     logo:"S", color:"#002448", category:"汽车/出行", type:"外企", region:"华中", cities:["武汉"], weekend:"双休", hours:"弹性", desc:"瑞典商用车巨头。武汉办公室双休弹性，车辆津贴、子女福利、工作生活平衡好。", tags:["弹性","车辆津贴","子女福利","瑞典"], highlights:{年假:"15天起",工时:"弹性，双休",薪资:"有竞争力",特色:"瑞典商用车巨头"} },
+
+  // ─── 工业 / 制造 ───
+  { id:"siemens", name:"西门子 Siemens",     logo:"西", color:"#009999", category:"工业/制造", type:"外企", region:"华北", cities:["北京","上海","南京"], weekend:"双休", hours:"弹性可远程", desc:"德国工业巨头。弹性工作制可远程办公，15天年假+8天病假，企业年金。", tags:["弹性","远程办公","15天年假","企业年金"], highlights:{年假:"15天+8天病假",工时:"弹性，可远程",薪资:"13薪+企业年金",特色:"德国工业4.0代表"} },
+  { id:"schneider",name:"施耐德 Schneider",   logo:"施", color:"#009e4d", category:"工业/制造", type:"外企", region:"华东", cities:["上海","北京","武汉"], weekend:"双休", hours:"朝9晚5不打卡", desc:"法国能源管理巨头。朝9晚5不打卡，双休，15天年假+10天病假，员工持股计划。", tags:["不打卡","朝9晚5","员工持股","法企"], highlights:{年假:"15天+10天病假",工时:"朝9晚5，不打卡",薪资:"13薪+员工持股",特色:"法企，员工持股"} },
+  { id:"abb",     name:"ABB",               logo:"A", color:"#ff000f", category:"工业/制造", type:"外企", region:"华北", cities:["上海","北京","厦门"], weekend:"双休", hours:"955", desc:"瑞士-瑞典工业自动化巨头。955双休，15天年假+15天病假，每月6天在家办公。", tags:["955","15天年假","在家办公","欧企"], highlights:{年假:"15天+15天病假",工时:"955，双休",薪资:"13薪+奖金",特色:"每月6天在家办公"} },
+  { id:"invt",    name:"英威腾",             logo:"英", color:"#005bac", category:"工业/制造", type:"工业", region:"华南", cities:["深圳","苏州"], weekend:"双休", hours:"8:30-17:30", desc:"工业自动化与新能源企业。早8:30到晚5:30，双休，14薪，加班可调休。", tags:["14薪","可调休","双休","深圳"], highlights:{年假:"法定+",工时:"8:30-17:30",薪资:"14薪",特色:"加班可调休"} },
+  { id:"midea",   name:"美的集团",           logo:"美", color:"#004098", category:"工业/制造", type:"家电", region:"华南", cities:["佛山","上海","深圳"], weekend:"双休", hours:"18:20前下班", desc:"家电巨头。2025年1月起严控加班，18:20后禁止在工位，HR巡查督促，推行双休。", tags:["2025新政","18:20下班","HR巡查","家电"], highlights:{年假:"法定+",工时:"18:20前，双休",薪资:"14薪+年终",特色:"2025年严控加班"} },
+  { id:"haier",   name:"海尔集团",           logo:"海", color:"#0066cc", category:"工业/制造", type:"家电", region:"华东", cities:["青岛","上海"], weekend:"双休", hours:"标准", desc:"白色家电全球领先。部分爆料称正强制推行双休，青岛总部工作氛围正在改善。", tags:["双休推行","家电","青岛","变革中"], highlights:{年假:"法定+",工时:"标准，双休推行中",薪资:"有竞争力",特色:"家电全球领先"} },
+  { id:"carrier", name:"开利 Carrier",       logo:"C", color:"#a6192e", category:"工业/制造", type:"外企", region:"华东", cities:["上海","杭州","成都","苏州"], weekend:"双休", hours:"标准", desc:"美国暖通空调巨头。双休，补充医疗保险，免费班车，餐补，多城市有岗。", tags:["双休","补充医疗","免费班车","多城市"], highlights:{年假:"12天起",工时:"标准，双休",薪资:"外企标准+",特色:"免费班车+餐补"} },
+  { id:"otis",    name:"奥的斯 OTIS",        logo:"O", color:"#003da5", category:"工业/制造", type:"外企", region:"华东", cities:["上海","杭州","苏州","南京"], weekend:"双休", hours:"标准", desc:"美国电梯巨头。超豪华员工食堂（免费早中晚+家庭外带套餐），商业保险，双休。", tags:["豪华食堂","商业保险","双休","多城市"], highlights:{年假:"10天起",工时:"标准，双休",薪资:"外企标准",特色:"免费三餐+家庭外带"} },
+  { id:"danfoss", name:"丹佛斯 Danfoss",     logo:"D", color:"#003d5c", category:"工业/制造", type:"外企", region:"华中", cities:["武汉","苏州"], weekend:"双休", hours:"朝9晚5", desc:"丹麦制冷/供热巨头。免费早午饭，女性友好雇主，周五自由交流时间，双休。", tags:["免费餐","女性友好","周五自由","丹麦"], highlights:{年假:"15天起",工时:"朝9晚5，双休",薪资:"外企标准+",特色:"女性友好，周五自由交流"} },
+
+  // ─── 消费 / 零售 ───
+  { id:"pg",      name:"宝洁 P&G",           logo:"宝", color:"#003da7", category:"消费/零售", type:"外企", region:"华南", cities:["广州","上海","北京"], weekend:"双休", hours:"朝9晚6", desc:"全球快消巨头。朝9晚6双休，几乎没有加班，带薪假期超多，管培生项目业内标杆。", tags:["朝9晚6","不加班","假期超多","管培标杆"], highlights:{年假:"15天起",工时:"朝9晚6，双休",薪资:"14薪+年终",特色:"快消行业黄埔军校"} },
+  { id:"philips", name:"飞利浦 Philips",     logo:"飞", color:"#0066a1", category:"消费/零售", type:"外企", region:"华东", cities:["上海","苏州","深圳"], weekend:"双休", hours:"弹性居家", desc:"荷兰健康科技公司。弹性工作每周1-2天居家，12天年假+22天病假，顶配办公设备。", tags:["弹性","居家办公","22天病假","荷兰"], highlights:{年假:"12天+22天病假",工时:"弹性，每周居家",薪资:"13薪+年终",特色:"顶配Mac+升降桌"} },
+  { id:"miniso",  name:"名创优品",           logo:"名", color:"#e60044", category:"消费/零售", type:"零售", region:"华南", cities:["广州","上海"], weekend:"双休", hours:"标准", desc:"全球生活家居品牌。创始人发内部新规严禁PPT，会议不超过30分钟，降低无效工作。", tags:["禁PPT","短会议","双休","零售"], highlights:{年假:"法定+",工时:"标准，双休",薪资:"13薪+绩效",特色:"创始人禁PPT文化"} },
+  { id:"pangdonglai",name:"胖东来",          logo:"胖", color:"#d4213d", category:"消费/零售", type:"零售", region:"华中", cities:["许昌","新乡"], weekend:"双休", hours:"标准", desc:"河南零售神话，员工福利国内标杆。超长休假、高薪、人性化管理，人文关怀出色。", tags:["标杆福利","员工关怀","河南","零售神话"], highlights:{年假:"超长年假",工时:"标准，双休",薪资:"行业最高",特色:"国内员工福利天花板"} },
+
+  // ─── 医疗 / 健康 ───
+  { id:"novonordisk",name:"诺和诺德",        logo:"诺", color:"#003057", category:"医疗/健康", type:"外企", region:"华北", cities:["北京","上海","天津"], weekend:"双休", hours:"朝9晚5", desc:"丹麦制药巨头，糖尿病领域全球第一。朝9晚5双休，13薪，包自助食堂。", tags:["朝9晚5","13薪","包食堂","丹麦"], highlights:{年假:"15天起",工时:"朝9晚5，双休",薪资:"13薪，20-50k/月",特色:"包自助食堂"} },
+  { id:"sanofi",  name:"赛诺菲 Sanofi",     logo:"赛", color:"#7a5195", category:"医疗/健康", type:"外企", region:"华东", cities:["上海","北京"], weekend:"双休", hours:"弹性", desc:"法国制药巨头。弹性工作制双休，福利完善，注重员工健康与工作平衡。", tags:["弹性","双休","完善福利","法企"], highlights:{年假:"15天起",工时:"弹性，双休",薪资:"13薪+年终",特色:"注重员工健康"} },
+
+  // ─── 金融 / 保险 ───
+  { id:"cebbank", name:"光大银行",           logo:"光", color:"#6b238e", category:"金融/保险", type:"银行", region:"华北", cities:["北京","上海","广州","全国"], weekend:"双休", hours:"标准8小时", desc:"全国性股份制商业银行。双休五险一金，管理规范，全国多城市有岗。", tags:["双休","8小时","管理规范","银行"], highlights:{年假:"法定+",工时:"标准8h，双休",薪资:"10-12K起",特色:"股份制银行，规范"} },
+  { id:"chinalife",name:"中国人寿",          logo:"中", color:"#c41230", category:"金融/保险", type:"保险", region:"华北", cities:["北京","上海","广州","全国"], weekend:"双休", hours:"8:30-16:30", desc:"副部级央企世界500强。8:30到16:30，双休不加班，管理培训体系完善。", tags:["央企","16:30下班","8小时","稳定"], highlights:{年假:"法定+国企福利",工时:"8:30-16:30",薪资:"10K+，13薪",特色:"副部级央企"} },
+  { id:"taiping", name:"太平人寿",           logo:"太", color:"#002868", category:"金融/保险", type:"保险", region:"华东", cities:["上海","北京","全国"], weekend:"双休", hours:"标准", desc:"中国太平旗下寿险公司，央企背景。周末双休，总部上海，国内分支机构多。", tags:["央企","双休","上海","稳定"], highlights:{年假:"法定+",工时:"标准，双休",薪资:"13薪+",特色:"央企背景"} },
+  { id:"picc",    name:"中国人保",           logo:"人", color:"#cf142b", category:"金融/保险", type:"保险", region:"华北", cities:["北京","深圳","上海"], weekend:"双休", hours:"弹性8小时内", desc:"大型央企保险公司。周末双休不加班，弹性8:30-10:30到岗，8小时工作制。", tags:["央企","弹性到岗","8小时","双休"], highlights:{年假:"法定+",工时:"弹性8h，双休",薪资:"10K+",特色:"大型央企"} },
+  { id:"statestreet",name:"道富 State Street",logo:"S",color:"#003b71",category:"金融/保险",type:"外企",region:"华东",cities:["杭州"],weekend:"双休",hours:"955",desc:"美国金融托管巨头。杭州研发中心955，金融IT方向，双休不加班，福利好。",tags:["955","金融IT","双休","杭州"],highlights:{年假:"12天起",工时:"955，双休",薪资:"外企标准+",特色:"金融IT,杭州"} },
+
+  // ─── 游戏 / 娱乐 ───
+  { id:"mihoyo",  name:"米哈游 miHoYo",      logo:"米", color:"#2d3c8b", category:"游戏/娱乐", type:"游戏", region:"华东", cities:["上海"], weekend:"双休", hours:"早10晚7", desc:"《原神》《崩坏》开发商。早10晚7双休，有正规加班费，16薪起，福利顶级。", tags:["早10晚7","16薪","双休","原神"], highlights:{年假:"7-15天",工时:"10:00-19:00",薪资:"16薪+",特色:"免费午晚餐，每年2次调薪"} },
+  { id:"hypergryph",name:"鹰角网络",         logo:"鹰", color:"#1c1c1c", category:"游戏/娱乐", type:"游戏", region:"华东", cities:["上海"], weekend:"双休", hours:"弹性", desc:"《明日方舟》开发商。不内卷节奏慢，16薪起步，独立工作室文化，氛围轻松。", tags:["不内卷","16薪","弹性","明日方舟"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"16薪起步",特色:"不内卷，节奏慢"} },
+  { id:"papergames",name:"叠纸 Papergames",  logo:"叠", color:"#d5a77d", category:"游戏/娱乐", type:"游戏", region:"华东", cities:["上海"], weekend:"双休", hours:"弹性", desc:"《恋与制作人》《无限暖暖》开发商。女性向游戏头部公司，16薪+高公积金。", tags:["16薪","高公积金","双休","女性向"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"16薪+高公积金",特色:"女性向游戏第一"} },
+
+  // ─── 咨询 / 服务 ───
+  { id:"mckinsey",name:"麦肯锡 McKinsey",    logo:"麦", color:"#003a70", category:"咨询/服务", type:"外企", region:"华东", cities:["上海","北京","深圳"], weekend:"双休", hours:"弹性（项目制）", desc:"全球顶级战略咨询公司。制度双休，项目忙时需加班但周末基本保证，薪资顶级。", tags:["双休","高薪","咨询","美企"], highlights:{年假:"15天起",工时:"弹性，项目制",薪资:"30-50万/年",特色:"顶级咨询，MBA支持"} },
+  { id:"accenture",name:"埃森哲 Accenture",  logo:"埃", color:"#a100ff", category:"咨询/服务", type:"外企", region:"华东", cities:["上海","北京","大连"], weekend:"双休", hours:"弹性", desc:"全球最大咨询公司之一。双休弹性工作，学习资源丰富，适合职业成长阶段。", tags:["双休","弹性","学习资源","职业成长"], highlights:{年假:"12天起",工时:"弹性，双休",薪资:"14薪+绩效",特色:"学习资源丰富"} },
+  { id:"deloitte",name:"德勤 Deloitte",     logo:"德", color:"#007a31", category:"咨询/服务", type:"外企", region:"华东", cities:["上海","北京","深圳"], weekend:"双休（淡季）", hours:"弹性", desc:"四大会计师事务所之一。制度双休，忙季有加班但规范，职业含金量高。", tags:["双休","四大","职业含金量","规范"], highlights:{年假:"10天起",工时:"弹性，忙季有加班",薪资:"13薪+奖金",特色:"四大，职业跳板"} },
+  { id:"thoughtworks",name:"ThoughtWorks",   logo:"T", color:"#262626", category:"咨询/服务", type:"外企", region:"西南", cities:["成都","武汉","西安","北京"], weekend:"双休", hours:"955", desc:"全球软件咨询公司。955双休，扁平化管理，技术氛围浓厚，多城市有岗。", tags:["955","扁平化","技术氛围","多城市"], highlights:{年假:"10天起",工时:"955，双休",薪资:"有竞争力",特色:"扁平化，技术驱动"} },
+
+  // ─── 互联网教育 ───
+  { id:"shanbay", name:"扇贝",               logo:"扇", color:"#4caf50", category:"互联网/教育", type:"互联网", region:"华东", cities:["南京"], weekend:"双休", hours:"弹性", desc:"英语学习APP。南京互联网公司，加班少，工作氛围好，英语学习领域知名品牌。", tags:["弹性","加班少","南京","教育"], highlights:{年假:"法定+",工时:"弹性，双休",薪资:"行业中等",特色:"南京互联网公司"} },
+
+  // ─── 互联网设计 ───
+  { id:"canva",   name:"可画 Canva",         logo:"C", color:"#00c4cc", category:"互联网/软件", type:"外企", region:"华中", cities:["武汉","北京"], weekend:"双休", hours:"955", desc:"澳洲在线设计平台。武汉研发中心955双休，外企氛围，设计工具全球领先。", tags:["955","外企氛围","双休","武汉"], highlights:{年假:"12天起",工时:"955，双休",薪资:"外企标准+",特色:"澳洲外企，武汉"} },
+
+  // ─── IT服务 ───
+  { id:"epam",    name:"亿磐 EPAM",          logo:"E", color:"#2b6db5", category:"互联网/软件", type:"外企", region:"西南", cities:["成都","苏州"], weekend:"双休", hours:"955可居家", desc:"美国IT外包与咨询公司。955不打卡，可居家办公，薪资中等，适合追求稳定。", tags:["955","可居家","不打卡","成都"], highlights:{年假:"10天起",工时:"955不打卡",薪资:"外企标准",特色:"可居家办公"} },
+  { id:"calix",   name:"凯易讯 Calix",       logo:"C", color:"#0077b6", category:"通信/电信", type:"外企", region:"华东", cities:["南京"], weekend:"双休", hours:"955", desc:"美国通信软件公司。南京研发中心955，工作环境好，薪酬在南京有竞争力。", tags:["955","南京","通信","有竞争力"], highlights:{年假:"12天起",工时:"955，双休",薪资:"南京有竞争力",特色:"美企通信"} },
+  { id:"citrix",  name:"思杰 Citrix",        logo:"C", color:"#4e85c5", category:"通信/电信", type:"外企", region:"华东", cities:["南京"], weekend:"双休", hours:"955", desc:"美国虚拟化技术公司。南京研发中心955，氛围适合养老，工作生活平衡极好。", tags:["955","养老","南京","虚拟化"], highlights:{年假:"12天起",工时:"955，双休",薪资:"外企标准",特色:"南京养老公司"} },
+  { id:"trendmicro",name:"趋势科技 TrendMicro",logo:"T",color:"#ee3a3a",category:"通信/电信",type:"外企",region:"华东",cities:["南京"],weekend:"双休",hours:"955不打卡",desc:"全球网络安全领导者。南京研发中心955不打卡，环境好，在南京口碑极佳。",tags:["955","不打卡","安全","南京口碑"],highlights:{年假:"12天起",工时:"955不打卡",薪资:"有竞争力",特色:"南京口碑最佳外企之一"} },
+
+  // ─── 能源 / 化工 ───
+  { id:"shell",   name:"壳牌 Shell",         logo:"壳", color:"#ffcc00", category:"能源/化工", type:"外企", region:"华北", cities:["北京","上海","广州"], weekend:"双休", hours:"弹性", desc:"全球能源巨头。中国办公室双休弹性工作，福利完善，企业文化注重员工发展。", tags:["弹性","外企","双休","能源"], highlights:{年假:"15天起",工时:"弹性，双休",薪资:"外企标准+",特色:"全球能源巨头"} },
+];
+
+// ===== 从 localStorage 加载用户投稿 =====
+function loadUserSubmissions() {
+  try {
+    const raw = localStorage.getItem('wlb_user_submissions');
+    return raw ? JSON.parse(raw) : [];
+  } catch(e) { return []; }
+}
+function saveUserSubmissions(submissions) {
+  localStorage.setItem('wlb_user_submissions', JSON.stringify(submissions));
+}
+
+// 合并所有公司
+function getAllCompanies() {
+  const userSubs = loadUserSubmissions();
+  return [...BUILTIN_COMPANIES, ...userSubs];
+}
+
+// ===== 分类与地区列表 =====
+const ALL_CATEGORIES = [...new Set(BUILTIN_COMPANIES.map(c => c.category))];
+const ALL_REGIONS = [
+  { key:"华北", label:"🌏 华北", cities:["北京","天津","石家庄","太原"] },
+  { key:"华东", label:"🌊 华东", cities:["上海","杭州","南京","苏州","无锡","青岛","合肥","厦门"] },
+  { key:"华南", label:"🌴 华南", cities:["深圳","广州","珠海","佛山","东莞"] },
+  { key:"华中", label:"🏙️ 华中", cities:["武汉","长沙","郑州","许昌","新乡"] },
+  { key:"西南", label:"🏔️ 西南", cities:["成都","重庆","西安"] },
+  { key:"东北", label:"❄️ 东北", cities:["大连","沈阳","哈尔滨","大庆"] },
+];
+const REGION_LABELS = {};
+ALL_REGIONS.forEach(r => { REGION_LABELS[r.key] = r.label; });
+
+// ===== 评论功能（localStorage）=====
+function getComments(companyId) {
+  try {
+    const raw = localStorage.getItem('wlb_comments_' + companyId);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e) { return []; }
+}
+function saveComments(companyId, comments) {
+  localStorage.setItem('wlb_comments_' + companyId, JSON.stringify(comments));
+}
+function getCommentCount(companyId) {
+  return getComments(companyId).length;
+}
+
+// ===== Toast消息 =====
+function showToast(msg, type) {
+  type = type || '';
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2000);
+}
+
+// ===== 渲染 =====
+let activeCategory = 'all', activeRegion = 'all', searchQuery = '';
+let sortMode = 'default';
+
+function renderAll() {
+  let companies = getAllCompanies();
+
+  // 分类筛选
+  if (activeCategory !== 'all') {
+    companies = companies.filter(c => c.category === activeCategory);
+  }
+  // 地区筛选
+  if (activeRegion !== 'all') {
+    companies = companies.filter(c => c.region === activeRegion);
+  }
+  // 搜索
+  if (searchQuery.trim()) {
+    const q = searchQuery.trim().toLowerCase();
+    companies = companies.filter(c =>
+      c.name.toLowerCase().includes(q) ||
+      c.category.toLowerCase().includes(q) ||
+      (c.region && c.region.toLowerCase().includes(q)) ||
+      c.cities.some(city => city.toLowerCase().includes(q)) ||
+      c.type.toLowerCase().includes(q) ||
+      c.tags.some(tag => tag.toLowerCase().includes(q)) ||
+      c.desc.toLowerCase().includes(q)
+    );
+  }
+
+  // 排序
+  if (sortMode === 'comments') {
+    companies.sort((a, b) => getCommentCount(b.id) - getCommentCount(a.id));
+  } else if (sortMode === 'newest') {
+    // 用户投稿排前面（ID以user_开头）
+    companies.sort((a, b) => {
+      const aUser = a.id.startsWith('user_') ? 1 : 0;
+      const bUser = b.id.startsWith('user_') ? 1 : 0;
+      return bUser - aUser;
+    });
+  }
+
+  renderCards(companies);
+  updateStats(companies);
+}
+
+// 渲染分类按钮
+function renderCategoryFilters() {
+  const container = document.getElementById('categoryFilters');
+  const companies = getAllCompanies();
+  const counts = {};
+  ALL_CATEGORIES.forEach(cat => { counts[cat] = companies.filter(c => c.category === cat).length; });
+
+  let html = `<button class="filter-btn active" data-category="all">全部<span class="count">(${companies.length})</span></button>`;
+  ALL_CATEGORIES.forEach(cat => {
+    html += `<button class="filter-btn" data-category="${cat}">${cat}<span class="count">(${counts[cat]})</span></button>`;
+  });
+  container.innerHTML = html;
+}
+
+// 渲染地区按钮
+function renderRegionFilters() {
+  const container = document.getElementById('regionFilters');
+  const companies = getAllCompanies();
+  const counts = {};
+  ALL_REGIONS.forEach(r => { counts[r.key] = companies.filter(c => c.region === r.key).length; });
+
+  let html = `<button class="filter-btn active" data-region="all">全部地区<span class="count">(${companies.length})</span></button>`;
+  ALL_REGIONS.forEach(r => {
+    html += `<button class="filter-btn" data-region="${r.key}">${r.label}<span class="count">(${counts[r.key]||0})</span></button>`;
+  });
+  container.innerHTML = html;
+}
+
+// 渲染公司卡片
+function renderCards(companies) {
+  const grid = document.getElementById('cardGrid');
+  const empty = document.getElementById('emptyState');
+  const resultCount = document.getElementById('resultCount');
+  const userPostHint = document.getElementById('userPostHint');
+  const userPostCount = document.getElementById('userPostCount');
+
+  const userSubCount = companies.filter(c => c.id.startsWith('user_')).length;
+  resultCount.textContent = companies.length;
+  if (userSubCount > 0) {
+    userPostHint.style.display = 'inline';
+    userPostCount.textContent = userSubCount;
+  } else {
+    userPostHint.style.display = 'none';
+  }
+
+  if (companies.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = companies.map((c, i) => {
+    const commentCount = getCommentCount(c.id);
+    const isUserSub = c.id.startsWith('user_');
+    const regionName = REGION_LABELS[c.region] || c.region || '';
+    return `
+    <div class="card${isUserSub ? ' user-submitted' : ''}" onclick="openDetail('${c.id}')" style="animation: cardIn 0.3s ${i * 0.03}s both;">
+      <div class="card-top">
+        <div class="card-logo" style="background:${c.color}">${c.logo}</div>
+        <div class="card-badges">
+          <span class="badge badge-weekend">🟢 ${c.weekend}</span>
+          <span class="badge badge-hours">🕐 ${c.hours}</span>
+        </div>
+      </div>
+      <div class="card-company-name">${c.name}</div>
+      <div class="card-company-desc">${c.desc}</div>
+      <div class="card-tags">
+        <span class="badge badge-type">${c.type}</span>
+        ${c.region ? `<span class="badge badge-region">${regionName}</span>` : ''}
+        ${c.tags.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join('')}
+      </div>
+      <div class="card-footer">
+        <span class="meta">
+          <span>📍 ${c.cities.slice(0, 2).join(' · ')}${c.cities.length > 2 ? ' …' : ''}</span>
+          ${commentCount > 0 ? `<span class="comment-count">💬 ${commentCount}</span>` : ''}
+        </span>
+        <span class="cta">查看详情 →</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateStats(displayedCompanies) {
+  document.getElementById('totalCount').textContent = getAllCompanies().length;
+  document.getElementById('catCount').textContent = ALL_CATEGORIES.length;
+  // count unique cities
+  const allCities = new Set();
+  getAllCompanies().forEach(c => c.cities.forEach(city => allCities.add(city)));
+  document.getElementById('cityCount').textContent = allCities.size;
+}
+
+// ===== 事件绑定 =====
+document.getElementById('categoryFilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCategory = btn.dataset.category;
+  renderAll();
+});
+
+document.getElementById('regionFilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('#regionFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeRegion = btn.dataset.region;
+  renderAll();
+});
+
+const searchInput = document.getElementById('searchInput');
+const clearBtn = document.getElementById('clearBtn');
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value;
+  clearBtn.classList.toggle('show', searchQuery.length > 0);
+  renderAll();
+});
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  clearBtn.classList.remove('show');
+  renderAll();
+  searchInput.focus();
+});
+
+document.getElementById('sortSelect').addEventListener('change', (e) => {
+  sortMode = e.target.value;
+  renderAll();
+});
+
+// ===== 详情弹窗 =====
+function openDetail(companyId) {
+  const companies = getAllCompanies();
+  const c = companies.find(co => co.id === companyId);
+  if (!c) return;
+  const overlay = document.getElementById('detailModal');
+  const inner = document.getElementById('detailModalInner');
+  const comments = getComments(c.id);
+  const regionName = REGION_LABELS[c.region] || '';
+
+  inner.innerHTML = `
+    <div class="modal-header">
+      <div class="modal-company-header">
+        <div class="modal-logo" style="background:${c.color}">${c.logo}</div>
+        <div>
+          <div class="modal-company-name">${c.name}${c.id.startsWith('user_') ? ' <span style="font-size:12px;color:var(--green-text);">（用户投稿）</span>' : ''}</div>
+          <div class="modal-badges">
+            <span class="badge badge-weekend">🟢 ${c.weekend}</span>
+            <span class="badge badge-hours">🕐 ${c.hours}</span>
+            <span class="badge badge-type">${c.type}</span>
+            ${c.region ? `<span class="badge badge-region">${regionName}</span>` : ''}
+          </div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-section">
+        <h4>公司简介</h4>
+        <p>${c.desc}</p>
+      </div>
+      <div class="detail-section">
+        <h4>核心亮点</h4>
+        <div class="detail-highlights">
+          ${Object.entries(c.highlights).map(([k, v]) => `
+            <div class="highlight-item">
+              <div class="highlight-label">${k}</div>
+              <div class="highlight-value">${v}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>所在城市</h4>
+        <p>📍 ${c.cities.join(' · ')}</p>
+      </div>
+      <div class="detail-section">
+        <h4>标签</h4>
+        <div class="card-tags">
+          ${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text-secondary);margin-top:12px;">
+        ⚠️ 同一公司不同部门情况可能有差异，求职时建议面试确认。
+      </p>
+
+      <!-- 评论区 -->
+      <div class="comment-section">
+        <h4>💬 评论 (${comments.length})</h4>
+        <div class="comment-list" id="commentList_${c.id}">
+          ${comments.length === 0 ? '<div class="empty-comments">还没有评论，来第一个留言吧 👇</div>' : ''}
+          ${comments.map((cm, idx) => `
+            <div class="comment-item">
+              <div class="comment-header">
+                <span class="comment-author">${escapeHtml(cm.author)}</span>
+                <span>${cm.date}</span>
+              </div>
+              <div class="comment-text">${escapeHtml(cm.text)}</div>
+              <div class="comment-actions">
+                <button onclick="deleteComment('${c.id}', ${idx})">删除</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="comment-form">
+          <div class="comment-form-row">
+            <input type="text" id="cmAuthor_${c.id}" placeholder="你的昵称" maxlength="20">
+            <button class="btn btn-primary btn-sm" onclick="addComment('${c.id}')">发送</button>
+          </div>
+          <textarea id="cmText_${c.id}" placeholder="写点你对这家公司的看法…" maxlength="500"></textarea>
+          <div class="comment-hint">评论保存在你的浏览器中，不会被上传</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// 添加评论
+function addComment(companyId) {
+  const authorInput = document.getElementById('cmAuthor_' + companyId);
+  const textInput = document.getElementById('cmText_' + companyId);
+  const author = (authorInput?.value || '').trim();
+  const text = (textInput?.value || '').trim();
+  if (!author) { showToast('请填写昵称', 'error'); return; }
+  if (!text || text.length < 2) { showToast('评论内容至少2个字', 'error'); return; }
+
+  const comments = getComments(companyId);
+  const now = new Date();
+  const dateStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  comments.push({ author, text, date: dateStr });
+  saveComments(companyId, comments);
+
+  // 刷新弹窗中的评论列表
+  const listEl = document.getElementById('commentList_' + companyId);
+  if (listEl) {
+    listEl.innerHTML = comments.length === 0 ? '<div class="empty-comments">还没有评论，来第一个留言吧 👇</div>' : '';
+    listEl.innerHTML = comments.map((cm, idx) => `
+      <div class="comment-item">
+        <div class="comment-header">
+          <span class="comment-author">${escapeHtml(cm.author)}</span>
+          <span>${cm.date}</span>
+        </div>
+        <div class="comment-text">${escapeHtml(cm.text)}</div>
+        <div class="comment-actions">
+          <button onclick="deleteComment('${companyId}', ${idx})">删除</button>
+        </div>
+      </div>
+    `).join('');
+    // update comment count in title
+    const h4 = listEl.parentElement.querySelector('h4');
+    if (h4) h4.textContent = '💬 评论 (' + comments.length + ')';
+  }
+
+  // 清空输入
+  if (textInput) textInput.value = '';
+  showToast('评论发布成功！', 'success');
+
+  // 更新卡片
+  renderAll();
+
+  // 重建筛选按钮以更新计数
+  renderCategoryFilters();
+  renderRegionFilters();
+}
+
+// 删除评论
+function deleteComment(companyId, index) {
+  const comments = getComments(companyId);
+  if (index < 0 || index >= comments.length) return;
+  comments.splice(index, 1);
+  saveComments(companyId, comments);
+  // 刷新详情
+  openDetail(companyId);
+  renderAll();
+}
+
+// ===== 关闭弹窗 =====
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.getElementById('detailModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeDetailModal();
+});
+document.getElementById('submitModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal('submitModal');
+});
+document.getElementById('feedbackModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal('feedbackModal');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeDetailModal();
+    closeModal('submitModal');
+    closeModal('feedbackModal');
+  }
+});
+
+// ===== 投稿公司 =====
+function openSubmitCompany() {
+  // 初始化分类下拉框
+  const select = document.getElementById('subCategory');
+  select.innerHTML = '<option value="">请选择</option>';
+  ALL_CATEGORIES.forEach(cat => {
+    select.innerHTML += `<option value="${cat}">${cat}</option>`;
+  });
+  select.innerHTML += '<option value="其他">其他（请在描述中说明）</option>';
+
+  // 清空表单
+  ['subName','subCities','subDesc','subTags','subHours'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('subWeekend').value = '双休';
+  document.getElementById('subType').value = '互联网';
+  document.getElementById('subCategory').value = '';
+
+  document.getElementById('submitModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function submitCompany() {
+  const name = document.getElementById('subName').value.trim();
+  const citiesStr = document.getElementById('subCities').value.trim();
+  const category = document.getElementById('subCategory').value;
+  const type = document.getElementById('subType').value;
+  const weekend = document.getElementById('subWeekend').value;
+  const hours = document.getElementById('subHours').value.trim() || '标准';
+  const desc = document.getElementById('subDesc').value.trim();
+  const tagsStr = document.getElementById('subTags').value.trim();
+
+  if (!name) { showToast('请填写公司名称', 'error'); return; }
+  if (!citiesStr) { showToast('请填写所在城市', 'error'); return; }
+  if (!category) { showToast('请选择行业分类', 'error'); return; }
+  if (!desc || desc.length < 10) { showToast('描述至少需要10个字', 'error'); return; }
+
+  const cities = citiesStr.split(/[,，、]/).map(s => s.trim()).filter(Boolean);
+  if (cities.length === 0) { showToast('请填写至少一个城市', 'error'); return; }
+  const tags = tagsStr ? tagsStr.split(/[,，、]/).map(s => s.trim()).filter(Boolean) : [];
+
+  // 确定区域
+  let region = '其他';
+  for (const r of ALL_REGIONS) {
+    if (cities.some(city => r.cities.includes(city))) {
+      region = r.key;
+      break;
+    }
+  }
+
+  // 生成logo和颜色
+  const colors = ['#0071e3','#e53935','#43a047','#fb8c00','#8e24aa','#00acc1','#3949ab','#d81b60','#00897b','#6d4c41'];
+  const newCompany = {
+    id: 'user_' + Date.now(),
+    name, logo: name.charAt(0), color: colors[Math.floor(Math.random() * colors.length)],
+    category, type, region, cities, weekend, hours, desc,
+    tags: tags.length > 0 ? tags : [type],
+    highlights: { 年假: "待确认", 工时: hours, 薪资: "待确认", 特色: "用户投稿" }
+  };
+
+  const submissions = loadUserSubmissions();
+  submissions.push(newCompany);
+  saveUserSubmissions(submissions);
+
+  closeModal('submitModal');
+  showToast('投稿成功！感谢分享 🎉', 'success');
+
+  // 刷新所有
+  renderCategoryFilters();
+  renderRegionFilters();
+  renderAll();
+}
+
+// ===== 反馈功能 =====
+function openFeedback() {
+  document.getElementById('feedbackModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function submitFeedback() {
+  const type = document.getElementById('fbType').value;
+  const company = document.getElementById('fbCompany').value.trim();
+  const content = document.getElementById('fbContent').value.trim();
+  const contact = document.getElementById('fbContact').value.trim();
+
+  if (!content || content.length < 5) { showToast('请填写至少5个字的反馈内容', 'error'); return; }
+
+  const feedback = {
+    type, company, content, contact,
+    date: new Date().toISOString().slice(0, 19).replace('T', ' ')
+  };
+
+  // 保存到localStorage
+  const existing = JSON.parse(localStorage.getItem('wlb_feedbacks') || '[]');
+  existing.push(feedback);
+  localStorage.setItem('wlb_feedbacks', JSON.stringify(existing));
+
+  // 清空表单
+  document.getElementById('fbCompany').value = '';
+  document.getElementById('fbContent').value = '';
+  document.getElementById('fbContact').value = '';
+
+  closeModal('feedbackModal');
+  showToast('反馈已保存，感谢你的建议！💪', 'success');
+}
+
+// ===== 导出数据 =====
+function exportData() {
+  const data = {
+    companies: getAllCompanies(),
+    comments: {},
+    feedbacks: JSON.parse(localStorage.getItem('wlb_feedbacks') || '[]'),
+    exportTime: new Date().toISOString()
+  };
+
+  // 收集所有评论
+  getAllCompanies().forEach(c => {
+    const cmts = getComments(c.id);
+    if (cmts.length > 0) data.comments[c.id] = cmts;
+  });
+
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '双休公司数据备份_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('数据已导出！可以分享给其他人', 'success');
+}
+
+// ===== 初始化 =====
+function init() {
+  renderCategoryFilters();
+  renderRegionFilters();
+  renderAll();
+}
+
+init();
+</script>
+
+</body>
+</html>
